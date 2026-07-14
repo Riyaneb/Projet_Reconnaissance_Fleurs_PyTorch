@@ -1,7 +1,7 @@
 import torch
 from PIL import Image
 from dataset import transf_test
-
+import os
 
 def predire_image(chemin_image, modele, embeddings_train, etiqs_train, device):
     image = Image.open(chemin_image).convert('RGB')
@@ -16,4 +16,9 @@ def predire_image(chemin_image, modele, embeddings_train, etiqs_train, device):
 
     etiquette_predite = etiqs_train[indice_voisin_proche].item()
 
-    return etiquette_predite, distance_minimale.item()
+    return etiquette_predite, distance_minimale.item(), indice_voisin_proche.item()
+
+def chemin_image(dataset,indice):
+    numero = dataset.liste_id[indice]
+    image = f"image_{numero:05d}.jpg"
+    return os.path.join(dataset.dossier,image)

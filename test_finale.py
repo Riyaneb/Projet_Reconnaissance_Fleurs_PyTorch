@@ -5,7 +5,8 @@ from dataset import DatasetFleurs, charger_etiquettes_et_repartition, transf_tes
 from device import obtenir_materiel
 from evaluation import extraire_connaissances, calculer_precision
 from modele import ReconnaissanceFleurs
-from prediction import predire_image
+from prediction import predire_image, chemin_image
+from affichage import comparaison
 
 
 def evaluer_et_predire():
@@ -34,14 +35,13 @@ def evaluer_et_predire():
     print(f"\nScore final : {score_final * 100:.2f} %")
 
     print("Lancement prédiciton : ")
-    etiquette_predite, distance_minimale = predire_image(
-        parametre.CHEMIN_IMAGE_TEST, modele, embeddings_train, etiqs_train, device
-    )
-
+    etiquette_predite, distance_minimale, indice_voisin_proche = predire_image(parametre.CHEMIN_IMAGE_TEST, modele, embeddings_train, etiqs_train, device)
     print("Prediciton terminée")
     print(f"L'image la plus ressemblante dans la base de données appartient à la catégorie n° {etiquette_predite}")
     print(f"Distance mathématique avec cette plante : {distance_minimale:.4f}")
 
+    chemin_image_predite = chemin_image(dataset_train, indice_voisin_proche)
+    comparaison(parametre.CHEMIN_IMAGE_TEST, chemin_image_predite, etiquette_predite)
 
 if __name__ == "__main__":
     evaluer_et_predire()
