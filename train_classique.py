@@ -13,7 +13,7 @@ from evaluation_classique import calculer_precision_classique
 def construire_loaders(etiquette, repartition):
     dataset_train = DatasetFleursClassClassique(repartition["trnid"][0], etiquette['labels'][0], parametre.DOSSIER_DATASET, transformation=transf_train)
 
-    train_loader = DataLoader(dataset_train, batch_size=parametre.TAILLE_BATCH, sampler=True, num_workers=0, pin_memory=True)
+    train_loader = DataLoader(dataset_train, batch_size=parametre.TAILLE_BATCH, shuffle=True, num_workers=0, pin_memory=True)
 
     dataset_test = DatasetFleursClassClassique(repartition["tstid"][0], etiquette['labels'][0], parametre.DOSSIER_DATASET, transformation=transf_test)
     test_loader = DataLoader(dataset_test, batch_size=parametre.TAILLE_BATCH, num_workers=0)
@@ -65,7 +65,7 @@ def entrainer_classique():
             torch.save(modele.state_dict(), parametre.CHEMIN_MODELE_CLASSIQUE)
             print(f"Meilleur modèle sauvegardé")
 
-        precision  = calculer_precision_classique(modele, test_loader, device)
+        precision  = calculer_precision_classique(test_loader, modele,device)
         print(f"Époque {e} : Précision sur le test = {precision * 100:.2f} %")
 
 if __name__ == "__main__":

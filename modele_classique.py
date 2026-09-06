@@ -13,5 +13,4 @@ class ReconnaissanceFleursClassique(nn.Module):
         X = self.caracteristiques(X)
         X = X.view(X.size(0), -1)
         X = self.couche_final(X)
-        X = nn.functional.normalize(X, p=2, dim=1)
         return X

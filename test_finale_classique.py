@@ -17,7 +17,7 @@ def evaluer_et_predire_classique():
     dataset_test = DatasetFleursClassClassique(repartition["tstid"][0], etiquette['labels'][0], parametre.DOSSIER_DATASET, transformation=transf_test)
     test_loader = DataLoader(dataset_test, batch_size=parametre.TAILLE_BATCH, num_workers=0)
 
-    modele = ReconnaissanceFleursClassique().to(device)
+    modele = ReconnaissanceFleursClassique(parametre.NB_CLASSES).to(device)
     modele.load_state_dict(torch.load(parametre.CHEMIN_MODELE_CLASSIQUE, weights_only=True))
     print("Modele classique chargé")
 

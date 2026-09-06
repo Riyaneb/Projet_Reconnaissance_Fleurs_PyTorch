@@ -30,6 +30,10 @@ def main():
         from test_finale import evaluer_et_predire
         evaluer_et_predire()
 
+    elif args.action == "evaluer_classique":
+        from test_finale_classique import evaluer_et_predire_classique
+        evaluer_et_predire_classique()
+
 
 if __name__ == "__main__":
     main()
