@@ -37,7 +37,7 @@ def entrainer_classique():
 
     meilleure_perte_valid = float('inf')
 
-    for e in range(parametre.NB_EPOCHS):
+    for e in range(parametre.NB_EPOCHS_CLASSIQUE):
         total = 0
         modele.train()
         for images, etiquettes in tqdm(train_loader, desc=f"Entraînement Époque {e}"):
@@ -65,8 +65,8 @@ def entrainer_classique():
             torch.save(modele.state_dict(), parametre.CHEMIN_MODELE_CLASSIQUE)
             print(f"Meilleur modèle sauvegardé")
 
-        precision  = calculer_precision_classique(test_loader, modele,device)
-        print(f"Époque {e} : Précision sur le test = {precision * 100:.2f} %")
+    precision  = calculer_precision_classique(test_loader, modele,device)
+    print(f"Époque {e} : Précision sur le test = {precision * 100:.2f} %")
 
 if __name__ == "__main__":
     entrainer_classique()
