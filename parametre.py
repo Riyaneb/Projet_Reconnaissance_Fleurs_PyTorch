@@ -6,13 +6,14 @@ CHEMIN_LABELS = os.path.join(DOSSIER_RACINE, "imagelabels.mat")
 CHEMIN_SETID = os.path.join(DOSSIER_RACINE, "setid.mat")
 CHEMIN_MODELE = os.path.join(DOSSIER_RACINE, "meilleur_modele_fleurs.pth")
 CHEMIN_IMAGE_TEST = os.path.join(DOSSIER_RACINE, "marguerite_image_test.jpg")
-
+CHEMIN_MODELE_CLASSIQUE = os.path.join(DOSSIER_RACINE, "meilleur_modele_classique_fleurs.pth")
+NB_CLASSES = 102
 
 TAILLE_IMAGE = (224, 224)
 TAILLE_BATCH = 32
 NB_IMAGES_PAR_CLASSE = 4       
 TAUX_APPRENTISSAGE = 0.0001
-NB_EPOCHS = 1000
+NB_EPOCHS = 20
 MARGE_TRIPLET = 0.3
 TAILLE_EMBEDDING = 128
 
